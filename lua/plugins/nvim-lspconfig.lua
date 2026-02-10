@@ -1,3 +1,10 @@
+-- 如何设置python定义跳转
+-- 1. 安装pyright language server: npm install -g pyright
+-- 2. 确保安装nvim-lspconfig
+-- 3. 配置python: 
+--       local lspconfig = require('lspconfig')
+--       lspconfig.pyright.setup{
+
 return {
   {
     "neovim/nvim-lspconfig",
@@ -6,13 +13,13 @@ return {
     -- example using `opts` for defining servers
     opts = {
       servers = {
-        lua_ls = {}, -- Lua
-        pyright = {}, -- Python
-        tsserver = {}, -- TypeScript / JavaScript
-        html = {}, -- HTML
-        cssls = {}, -- CSS
+        lua_ls = {},      -- Lua
+        pyright = {},     -- Python
+        tsserver = {},    -- TypeScript / JavaScript
+        html = {},        -- HTML
+        cssls = {},       -- CSS
         tailwindcss = {}, -- TailwindCSS
-        jsonls = {}, -- JSON
+        jsonls = {},      -- JSON
         emmet_language_server = {},
       },
     },
@@ -27,6 +34,27 @@ return {
       -- emmet
       lspconfig.emmet_language_server.setup({
         filetypes = { "html", "css", "javascriptreact", "typescriptreact", "vue", "next" },
+      })
+      -- python
+      lspconfig.pyright.setup({
+        on_attach = function(client, bufnr)
+          -- 绑定常用快捷键，例如跳转、查看提示
+          local buf_map = function(mode, lhs, rhs, opts)
+            opts = opts or {}
+            opts.buffer = bufnr
+            vim.keymap.set(mode, lhs, rhs, opts)
+          end
+
+          buf_map("n", "gd", vim.lsp.buf.definition)
+          buf_map("n", "K", vim.lsp.buf.hover)
+          buf_map("n", "gi", vim.lsp.buf.implementation)
+          buf_map("n", "<leader>rn", vim.lsp.buf.rename)
+          buf_map("n", "<leader>ca", vim.lsp.buf.code_action)
+        end,
+
+        flags = {
+          debounce_text_changes = 150,
+        },
       })
     end,
 

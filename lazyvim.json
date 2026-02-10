@@ -1,5 +1,6 @@
 {
   "extras": [
+    "lazyvim.plugins.extras.lang.prisma",
     "lazyvim.plugins.extras.lsp.none-ls"
   ],
   "install_version": 8,
